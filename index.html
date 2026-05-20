@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Mercado y Espectadores</title>
+    <style>
+        :root {
+            /* Paleta Institucional */
+            --rojo: #D93644;
+            --oscuro: #181926;
+            --azul: #157EBF;
+            --verde: #21A675;
+            --naranja: #F2A413;
+            --cyan: #199FAB;
+            
+            /* Fondos y Neutros */
+            --bg-body: #f0f2f5;
+            --blanco: #ffffff;
+            --gris-claro: #fafafa;
+            --texto-principal: #2c303a;
+            --texto-secundario: #5a6072;
+            
+            /* Sombras suaves */
+            --sombra-caja: 0 12px 40px rgba(24, 25, 38, 0.08);
+            --sombra-hover: 0 20px 50px rgba(21, 126, 191, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--texto-principal);
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+
+        /* Contenedor Principal con más aire */
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--blanco);
+            border-radius: 20px;
+            box-shadow: var(--sombra-caja);
+            overflow: hidden;
+            border-top: 10px solid var(--azul);
+        }
+
+        /* Cabecera */
+        .header-section {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 6px;
+            background-color: var(--rojo);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .header-section h1 { 
+            margin: 0; 
+            font-size: 2.8rem; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .header-section p { 
+            font-size: 1.3rem; 
+            color: var(--cyan); 
+            margin: 0; 
+            font-weight: 400; 
+        }
+
+        /* Espaciado del contenido */
+        .content-area {
+            padding: 60px 80px;
+        }
+
+        /* Tipografía y Jerarquía */
+        h2 { 
+            color: var(--azul); 
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 60px; 
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 30px;
+            background-color: var(--naranja);
+            border-radius: 4px;
+        }
+
+        h3 { 
+            color: var(--oscuro); 
+            font-size: 1.4rem; 
+            margin-top: 40px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--texto-secundario);
+        }
+
+        strong { color: var(--oscuro); font-weight: 600; }
+
+        /* Cajas de resalte */
+        .highlight-box {
+            background: linear-gradient(to right, rgba(25, 159, 171, 0.05), rgba(25, 159, 171, 0.02));
+            border-left: 6px solid var(--cyan);
+            padding: 35px 40px;
+            margin: 40px 0;
+            border-radius: 0 16px 16px 0;
+            font-size: 1.15rem;
+            color: var(--oscuro);
+        }
+
+        /* Tarjetas Interactivas 3D (Flip Cards) */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .flip-card-front {
+            background-color: var(--gris-claro);
+            border: 2px solid #eee;
+            color: var(--oscuro);
+        }
+
+        .flip-card-front h4 {
+            font-size: 1.4rem;
+            color: var(--azul);
+            margin: 0 0 15px 0;
+        }
+
+        .flip-card-front .icon-hint {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--naranja);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .flip-card-back {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            transform: rotateY(180deg);
+            text-align: left;
+            align-items: flex-start;
+        }
+        
+        .flip-card-back strong {
+    color: inherit;
+    font-weight: 500;
+}
+
+        .flip-card-back ul {
+            padding-left: 20px;
+            margin: 0;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .flip-card-back li { margin-bottom: 12px; }
+
+        /* Acordeones con más respiro */
+        .accordion-wrapper {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e1e4e8;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--blanco);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 5px 15px rgba(25, 159, 171, 0.1);
+        }
+
+        .accordion-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--oscuro);
+            background: var(--blanco);
+        }
+
+        .accordion-header .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gris-claro);
+            color: var(--azul);
+            font-size: 1.2rem;
+            transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-header .icon {
+            transform: rotate(45deg);
+            background: var(--rojo);
+            color: var(--blanco);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .accordion-body-content { 
+            padding: 0 30px 30px 30px; 
+            color: var(--texto-secundario);
+        }
+        
+        .accordion-body-content ul { padding-left: 20px; margin: 0; }
+        .accordion-body-content li { margin-bottom: 10px; }
+
+        /* Herramientas (Tags interactivos) */
+        .tools-container { 
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0; 
+        }
+
+        .tool-tag {
+            background: var(--blanco);
+            color: var(--verde);
+            border: 2px solid var(--verde);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tool-tag:hover {
+            background: var(--verde);
+            color: var(--blanco);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(33, 166, 117, 0.2);
+        }
+
+        /* Bloque de Reflexión */
+        .reflection-block {
+            background-color: var(--oscuro);
+            color: var(--blanco);
+            padding: 60px;
+            border-radius: 20px;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reflection-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background-color: var(--rojo);
+        }
+
+        .reflection-block h3 { color: var(--naranja); margin-top: 0; font-size: 1.8rem; }
+        .reflection-block p { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+        
+        .question-list { list-style: none; padding: 0; margin-top: 30px; }
+        .question-list li {
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--cyan);
+            font-size: 1.05rem;
+            transition: transform 0.3s ease;
+        }
+
+        .question-list li:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer y Referencias */
+        footer {
+            padding: 40px 80px;
+            background: var(--gris-claro);
+            border-top: 1px solid #e1e4e8;
+            text-align: center;
+        }
+
+        .btn-refs {
+            background-color: var(--blanco);
+            color: var(--azul);
+            border: 2px solid var(--azul);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-refs:hover { 
+            background-color: var(--azul); 
+            color: var(--blanco);
+            box-shadow: 0 8px 20px rgba(21, 126, 191, 0.2);
+        }
+
+        #references { 
+            display: none; 
+            margin-top: 30px; 
+            text-align: left;
+            padding: 30px; 
+            background: var(--blanco); 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        #references p { margin: 10px 0; font-size: 0.9rem; }
+
+        /* Clases para animación al hacer Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .content-area, footer { padding: 40px 30px; }
+            .header-section { padding: 60px 30px; }
+            .header-section h1 { font-size: 2.2rem; }
+            .reflection-block { padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header-section">
+        <h1>1.1 Mercado y espectadores</h1>
+        <p>¿Cómo se estudian en las industrias creativas?</p>
+    </div>
+
+    <div class="content-area">
+        <div class="fade-in-section">
+            <p>Cuando tienes una idea para un proyecto creativo —un videojuego, una serie web, un cortometraje o una experiencia interactiva— es común pensar primero en la historia, el estilo visual o la mecánica. Sin embargo, antes de avanzar en esas decisiones, necesitas responder una pregunta clave:</p>
+            
+            <div class="highlight-box">
+                <strong>¿Para quién estás creando y en qué contexto se consumirá tu proyecto?</strong><br><br>
+                Aquí es donde entra el estudio de mercados y espectadores, que constituye uno de los primeros pasos en cualquier proceso de investigación dentro de las industrias creativas.
+            </div>
+        </div>
+
+        <div class="fade-in-section">
+            <h2>Comprender el mercado más allá de lo comercial</h2>
+            <p>En contextos tradicionales, el concepto de “mercado” suele asociarse con variables económicas como oferta, demanda o ventas. No obstante, en las industrias creativas, el mercado se entiende como un sistema complejo de relaciones culturales, tecnológicas y sociales.</p>
+            <p><strong>El mercado creativo es el espacio donde convergen contenidos, audiencias, plataformas, tendencias y formas de consumo.</strong></p>
+            <p>Esto implica que no solo analizas cuánto se vende un producto, sino observar patrones y transformaciones en:</p>
+
+            <div class="flip-grid">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h4>Patrones de Mercado</h4>
+                            <p>Variables que determinan el flujo del contenido.</p>
+                            <div class="icon-hint">Pasa el cursor ↺</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <ul>
+                                <li><strong>Tendencias de contenido:</strong> géneros, formatos, estilos.</li>
+                                <li><strong>Dinámicas de distribución:</strong> streaming, redes sociales, plataformas independientes.</li>
+                                <li><strong>Modelos de monetización:</strong> suscripción, publicidad, contenido gratuito.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h4>Cuestionamientos Clave</h4>
+                            <p>Preguntas para situar tu proyecto.</p>
+                            <div class="icon-hint">Pasa el cursor ↺</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <ul>
+                                <li>¿En qué tipo de mercado se insertaría tu propuesta?</li>
+                                <li>¿Tu idea responde a una tendencia o propone algo distinto?</li>
+                                <li>¿En qué plataforma tendría mayor viabilidad?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center;"><em>Por ejemplo, el crecimiento del contenido vertical en plataformas como TikTok o Instagram Reels no responde únicamente a una moda, sino a cambios en los hábitos de consumo, la disponibilidad de tiempo y la interacción.</em></p>
+        </div>
+
+        <div class="fade-in-section">
+            <h2>El espectador como agente activo</h2>
+            <p>Durante mucho tiempo, las audiencias fueron consideradas receptoras pasivas de contenido. Hoy, esta visión ha cambiado radicalmente.</p>
+            <p><strong>El espectador contemporáneo no solo consume contenido: lo interpreta, lo comparte, lo modifica y participa activamente en su circulación</strong> (fenómenos como comunidades de fandom, fan art, gameplays, remixes y reseñas).</p>
+            <p>Estudiar al espectador implica analizarlo en distintos niveles:</p>
+
+            <div class="accordion-wrapper">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAcc(this)">
+                        1. Hábitos de consumo
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>¿Cuánto tiempo dedica al consumo de contenido?</li>
+                                <li>¿En qué momentos del día consume medios?</li>
+                                <li>¿Prefiere contenido breve o narrativas extensas?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAcc(this)">
+                        2. Preferencias y gustos
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>¿Qué géneros consume con mayor frecuencia?</li>
+                                <li>¿Qué tipo de estética le resulta atractiva?</li>
+                                <li>¿Qué formatos le generan mayor interés?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAcc(this)">
+                        3. Comportamiento e interacción
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>¿Comparte contenido?</li>
+                                <li>¿Participa en comunidades digitales?</li>
+                                <li>¿Interactúa con creadores o marcas?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAcc(this)">
+                        4. Contexto del usuario
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-content">
+                            <ul>
+                                <li>Edad.</li>
+                                <li>Entorno social.</li>
+                                <li>Acceso a tecnología.</li>
+                                <li>Cultura mediática.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><em>Este análisis te permite construir una visión más completa del usuario, más allá de datos demográficos básicos.</em></p>
+        </div>
+
+        <div class="fade-in-section">
+            <h2>Relación y Herramientas</h2>
+            <p>Uno de los errores más comunes en proyectos creativos es desarrollar una idea sin considerar cómo se relaciona con el contexto en el que será consumida. <strong>Tu proyecto no existe de forma aislada.</strong></p>
+            <p>La investigación reduce la incertidumbre, permite tomar decisiones informadas y conecta la propuesta creativa con su contexto real. Para analizar estos elementos, puedes utilizar distintas herramientas:</p>
+            
+            <div class="tools-container">
+                <div class="tool-tag">Observación de tendencias</div>
+                <div class="tool-tag">Análisis de contenido de productos similares</div>
+                <div class="tool-tag">Encuestas y entrevistas</div>
+                <div class="tool-tag">Revisión de reportes de industria</div>
+                <div class="tool-tag">Análisis de métricas digitales</div>
+            </div>
+        </div>
+
+        <div class="fade-in-section">
+            <div class="reflection-block">
+                <h3>Integración en tu proceso creativo</h3>
+                <p>El estudio de mercados y espectadores no es una fase aislada. Forma parte de un proceso continuo que influye en la conceptualización, el diseño de la experiencia y la estrategia de distribución. <strong>Investigar no limita tu creatividad; la orienta y la fortalece.</strong></p>
+                
+                <ul class="question-list">
+                    <li>¿Quién es realmente tu espectador y cómo interactúa con los medios?</li>
+                    <li>¿Tu proyecto responde a una necesidad, tendencia o interés del mercado?</li>
+                    <li>¿Qué decisiones creativas estás tomando con base en información y cuáles solo por intuición?</li>
+                    <li>¿Tu propuesta dialoga con el contexto actual o se queda aislada de él?</li>
+                </ul>
+                <p style="margin-top:30px; font-style:italic; color:var(--cyan);">Comprender el mercado y a los espectadores te permite pasar de una idea creativa a una propuesta fundamentada, capaz de insertarse en un entorno real.</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 20px; color: var(--texto-secundario);">En el siguiente subtema profundizarás en los actores que conforman este ecosistema.</p>
+        <button class="btn-refs" onclick="toggleRefs()">Ver Referencias Bibliográficas</button>
+        <div id="references">
+            <p><strong>Jenkins, H. (2006).</strong> Convergence culture: Where old and new media collide. New York University Press.</p>
+            <p><strong>Kotler, P., & Keller, K. L. (2016).</strong> Dirección de marketing (15.ª ed.). Pearson.</p>
+            <p><strong>McQuail, D. (2010).</strong> McQuail’s mass communication theory (6th ed.). Sage Publications.</p>
+            <p><strong>Napoli, P. M. (2011).</strong> Audience evolution: New technologies and the transformation of media audiences. Columbia University Press.</p>
+            <p><strong>Ryan, M.-L. (2015).</strong> Narrative as virtual reality 2: Revisiting immersion and interactivity in literature and electronic media. Johns Hopkins University Press.</p>
+            <p><strong>Statista. (2023).</strong> Global media and entertainment trends. https://www.statista.com</p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Lógica para los Acordeones
+    function toggleAcc(el) {
+        const item = el.closest('.accordion-item');
+        const body = item.querySelector('.accordion-body');
+        const isActive = item.classList.contains('active');
+        
+        // Cerrar todos
+        document.querySelectorAll('.accordion-item').forEach(i => {
+            i.classList.remove('active');
+            i.querySelector('.accordion-body').style.maxHeight = null;
+        });
+
+        // Abrir si no estaba activo
+        if (!isActive) {
+            item.classList.add('active');
+            // Usar scrollHeight para dar la altura exacta dinámica
+            body.style.maxHeight = body.scrollHeight + "px";
+        }
+    }
+
+    // Lógica para ocultar/mostrar Referencias
+    function toggleRefs() {
+        const refDiv = document.getElementById('references');
+        if(refDiv.style.display === 'block') {
+            refDiv.style.display = 'none';
+        } else {
+            refDiv.style.display = 'block';
+            // Scroll suave hacia las referencias
+            refDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    // Observer para animaciones Fade-In al hacer scroll
+    document.addEventListener("DOMContentLoaded", function() {
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(el => {
+            appearOnScroll.observe(el);
+        });
+    });
+</script>
+
+</body>
+</html>
